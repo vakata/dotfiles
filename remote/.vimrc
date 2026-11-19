@@ -57,6 +57,20 @@ let mapleader=" "
 let maplocalleader=" "
 filetype plugin indent on
 
+" backup, swap, undo
+let s:vimdata = expand('~/.vim')
+for s:dir in ['backup', 'swap', 'undo']
+    call mkdir(s:vimdata . '/' . s:dir, 'p', 0700)
+endfor
+set backup
+set backupdir=~/.vim/backup//
+set swapfile
+set directory=~/.vim/swap//
+if has('persistent_undo')
+    set undofile
+    set undodir=~/.vim/undo//
+endif
+
 " keymaps
 inoremap <A-BS> <C-w>
 inoremap <A-left> <S-left>
