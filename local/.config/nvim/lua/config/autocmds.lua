@@ -179,3 +179,31 @@ vim.api.nvim_create_autocmd("FileType", {
         end)
     end,
 })
+vim.api.nvim_create_autocmd("User", {
+    pattern = "CodeCompanionChatOpened",
+    group = vim.api.nvim_create_augroup("AIWindow", { clear = true }),
+    callback = function(ev)
+        local buf = ev.data and ev.data.bufnr
+
+        if not buf then
+            return
+        end
+
+        vim.schedule(function()
+            for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+                local cfg = vim.api.nvim_win_get_config(win)
+
+                if cfg.relative ~= "" then
+                    vim.api.nvim_win_set_config(win, {
+                        relative = "editor",
+                        anchor = "NW",
+                        row = 1,
+                        col = math.floor(
+                            (vim.o.columns - cfg.width - 2) / 2
+                        ),
+                    })
+                end
+            end
+        end)
+    end,
+})

@@ -54,6 +54,7 @@ vim.keymap.set("n", "<leader>yl", function()
     opts.prompt = 'Sessions> '
     opts.actions = {
         ['default'] = function(selected)
+            require("ai").detach()
             require("persistence").stop()
             vim.fn.chdir(selected[1])
             require('persistence').load()
@@ -281,3 +282,16 @@ vim.keymap.set("v", "<M-c>", '"+y', { desc = "Copy to system clipboard", })
 vim.keymap.set("v", "<C-Insert>", '"+y', { desc = "Copy to system clipboard", })
 -- command palette
 vim.keymap.set({"n", "v"}, '<leader>p', function() require("keymap_palette").open() end, { noremap = true, silent = true, desc = "Keymap Palette" })
+
+-- AI
+
+-- AI
+local ai = require("ai")
+vim.keymap.set({"n","v"}, "<leader>aia", ai.ask, { desc = "Ask project AI" })
+vim.keymap.set("n", "<leader>aio", ai.open, { desc = "Open project AI" })
+vim.keymap.set("n", "<leader>ait", ai.toggle, { desc = "Toggle project AI" })
+vim.keymap.set("n", "<leader>ain", ai.new, { desc = "New AI conversation" })
+vim.keymap.set("n", "<leader>ais", ai.resume, { desc = "Resume AI conversation" })
+vim.keymap.set("n", "<leader>aim", ai.model, { desc = "Select AI model" })
+vim.keymap.set("n", "<leader>aip", ai.profile, { desc = "Select AI profile" })
+vim.keymap.set("n", "<leader>aii", ai.info, { desc = "AI session information" })
