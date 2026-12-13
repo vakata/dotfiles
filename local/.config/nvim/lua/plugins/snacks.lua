@@ -4,6 +4,7 @@ return {
     lazy = false,
     ---@type snacks.Config
     opts = {
+        image = { enabled = false },
         dashboard = { enabled = true },
         indent = { enabled = true },
         input = { enabled = true },
@@ -15,7 +16,7 @@ return {
                 border = "rounded"
             },
         },
-        scroll = { enabled = true },
+        scroll = { enabled = false },
         lazygit = {
             config = {
                 quitOnTopLevelReturn = true,

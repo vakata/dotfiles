@@ -16,7 +16,7 @@ vim.opt.fillchars = [[eob: ,fold: ,foldopen:-,foldsep: ,foldclose:+]]
 vim.opt.sessionoptions="blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
 vim.opt.number = true
 -- vim.opt.relativenumber = true
-vim.opt.mouse = ''
+vim.opt.mouse = 'a'
 vim.opt.showmode = false
 vim.opt.whichwrap = 'bs<>[]hl' -- which "horizontal" keys are allowed to travel to prev/next line
 vim.opt.wrap = false -- display lines as one long line
@@ -60,7 +60,6 @@ vim.opt.swapfile = true
 vim.opt.directory = vim.fn.stdpath("state") .. "/swap" .. "//"
 vim.opt.backup = true
 vim.opt.backupdir = vim.fn.stdpath("state") .. "/backup" .. "//"
-vim.opt.undofile = true
 vim.opt.undodir = vim.fn.stdpath("state") .. "/undodir"
 -- vim.opt.winborder = 'rounded'
 --
