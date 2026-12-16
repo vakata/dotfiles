@@ -85,10 +85,14 @@ cal() {
     khal list today 5d
 }
 tunnel() {
-    ssh -ND 9999 "$1"
+    ssh -N -D "127.0.0.1:${2:-9999}" "${1:-macbook}"
+}
+tunnel2() {
+    ssh -N -L "127.0.0.1:${2:-8001}:127.0.0.1:${3:-8000}" "${1:-macbook}"
 }
 compdef _hosts o
 compdef _hosts tunnel
+compdef _hosts tunnel2
 
 command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 
