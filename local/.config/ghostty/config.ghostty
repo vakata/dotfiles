@@ -1,11 +1,12 @@
 term = xterm-256color
 font-family = "MonoLisaCode"
 font-family = "Symbols Nerd Font Mono"
-font-size = 11
+font-size = 15
 confirm-close-surface = false
-background-opacity = 0.95
+background-opacity = 1.00
 adjust-cell-height = 50%
 window-padding-x = 5
+adjust-cursor-height = 50%
 window-padding-y = 5,2
 theme = "Catppuccin Macchiato"
 cursor-style = block
